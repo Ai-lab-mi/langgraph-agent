@@ -1,0 +1,11 @@
+[project]
+name = "langgraph-agent"
+version = "0.1.0"
+description = "Build an AI agent with LangGraph in 10 small steps, from a first model call to a full assistant CLI."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["."]
+addopts = "-q"
