@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install
+        run: pip install -r requirements-dev.txt
+      - name: Test (offline, no API key needed)
+        run: pytest -v
+      - name: Run every step once
+        run: |
+          for step in step0*/ step10_*/; do
+            name="${step%/}"
+            [ "$name" = "step10_full_agent" ] && continue
+            echo "::group::$name"
+            echo yes | python -m "$name"
+            echo "::endgroup::"
+          done
+          printf 'what is 6 * 7\nadd a note hello\n/quit\n' | python -m step10_full_agent
